@@ -26,7 +26,7 @@ from asnu import generate, create_communities, clone_communities
 import sys
 LAKE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(1, str(LAKE_DIR))
-import data_lake
+import data_lake as data_lake
 
 
 # =============================================================================
@@ -247,7 +247,7 @@ def generate_one(sample_id: int, params: pd.Series, agg_level_id: str, layer: st
         # fresh with create_communities(). CLONE_FROM_SCALE opts in; a missing
         # per-network source falls back to create_communities().
         src_nodes = clone_source_nodes_path(network_id)
-        src_nodes = None
+        # src_nodes = None
         clone_used = False
         if src_nodes is not None and CLONE_FROM_SCALE  :
             # clone_communities returns (path, cloned_loss). It reuses THIS
